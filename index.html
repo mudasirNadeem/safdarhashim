@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safdar Typing Club</title>
+    
+    <link rel='stylesheet' href='css/bootstrap.min.css'>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;400;600;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/three@0.158.0/build/three.min.js"></script>
+
+    <style>
+        :root {
+            --gold: #f1c40f;
+            --gold-glow: rgba(241, 196, 15, 0.4);
+            --bg-dark: #08090d;
+            --text-secondary: #a0a0c0;
+            --glass: rgba(255, 255, 255, 0.03);
+        }
+
+        body {
+            background: var(--bg-dark);
+            margin: 0; padding: 0;
+            overflow: hidden;
+            color: white;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        canvas { 
+            position: fixed; top: 0; left: 0; 
+            z-index: -1; pointer-events: none; 
+        }
+
+        /* --- PROFESSIONAL GLASS NAVBAR --- */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            padding: 15px 8%;
+            z-index: 1000;
+            background: rgba(8, 9, 13, 0.85); 
+            backdrop-filter: blur(15px) saturate(180%);
+            -webkit-backdrop-filter: blur(15px) saturate(180%);
+            border-bottom: 1px solid rgba(241, 196, 15, 0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #ffffff;
+            text-decoration: none !important;
+            letter-spacing: 2px;
+        }
+
+        .logo span { 
+            color: var(--gold); 
+            text-shadow: 0 0 15px var(--gold-glow); 
+        }
+
+        /* --- BUTTONS STYLE --- */
+        .btn-cyber, .btn-login {
+            padding: 14px 35px;
+            border-radius: 4px;
+            font-weight: 800;
+            text-transform: uppercase;
+            text-decoration: none !important;
+            display: inline-block;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            letter-spacing: 1px;
+            font-size: 0.85rem;
+        }
+
+        /* Main Start Training Button */
+        .btn-cyber {
+            background: var(--gold);
+            color: #000 !important;
+            border: 2px solid var(--gold);
+        }
+
+        /* Member Login Button (Updated to match) */
+        .btn-login {
+            background: transparent;
+            color: var(--gold) !important;
+            border: 2px solid var(--gold);
+            padding: 10px 25px; /* Thoda chota header ke liye */
+        }
+
+        .btn-cyber:hover, .btn-login:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 10px 30px var(--gold-glow);
+            background: var(--gold);
+            color: #000 !important;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero-section {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 8%;
+            padding-top: 60px;
+        }
+
+        .hero-left {
+            flex: 1.2;
+            z-index: 10;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-text {
+            font-size: clamp(2.8rem, 5.5vw, 4.2rem);
+            font-weight: 200;
+            line-height: 1.05;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .hero-text b {
+            font-weight: 800;
+            display: block;
+            color: var(--gold);
+            text-shadow: 0 0 20px rgba(241, 196, 15, 0.2);
+        }
+
+        .hero-description {
+            color: var(--text-secondary);
+            font-size: 1.15rem;
+            max-width: 500px;
+            line-height: 1.7;
+            margin-bottom: 40px;
+            border-left: 3px solid var(--gold);
+            padding-left: 25px;
+            opacity: 0.9;
+        }
+
+        .hero-right {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+            z-index: 5;
+        }
+
+        /* --- CIRCLE IMAGE SHAPE --- */
+        .image-circle {
+            position: relative;
+            width: 34vw; 
+            height: 34vw;
+            max-width: 480px;
+            max-height: 480px;
+            padding: 10px;
+            border: 1px solid rgba(241, 196, 15, 0.2);
+            border-radius: 50%;
+            background: rgba(241, 196, 15, 0.02);
+            transition: 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .image-circle::before {
+            content: ''; position: absolute; inset: -2px;
+            border-radius: 50%;
+            border-top: 3px solid var(--gold);
+            border-left: 3px solid var(--gold);
+            mask-image: linear-gradient(135deg, black 20%, transparent 50%);
+        }
+
+        .image-circle:hover {
+            transform: scale(1.03);
+            border-color: var(--gold);
+            box-shadow: 0 0 50px var(--gold-glow);
+        }
+
+        .image-inner {
+            width: 100%; height: 100%; 
+            overflow: hidden; 
+            border-radius: 50%;
+        }
+
+        .image-inner img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            filter: brightness(1.1);
+        }
+
+        @media (max-width: 992px) {
+            .hero-section { flex-direction: column; justify-content: center; text-align: center; padding-top: 120px; }
+            .hero-description { border-left: none; padding-left: 0; margin: 0 auto 35px; }
+            .hero-right { margin-top: 50px; justify-content: center; }
+            .image-circle { width: 65vw; height: 65vw; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo">SAFDAR TYPING <span>CLUB</span></a>
+    <a href="login.html" class="btn-login">Member Login</a>
+</header>
+
+<div class="hero-section">
+    <div class="hero-left">
+        <h1 class="hero-text">
+            Small steps today, 
+            <b>lightning speed tomorrow.</b>
+        </h1>
+        <p class="hero-description">
+           Join Safdar Typing Club elite training programme. <br>
+           Achieve 100+ WPM with 100% precision through digital skills.
+        </p>
+        <a href="pro_typing.html" class="btn-cyber">start Training</a>
+    </div>
+
+    <div class="hero-right">
+        <div class="image-circle">
+            <div class="image-inner">
+                <img src="saddar/arshad.jpg" alt="Safdar Profile">
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(window.devicePixelRatio);
+    document.body.appendChild(renderer.domElement);
+
+    const starGeometry = new THREE.BufferGeometry();
+    const starCount = 3500;
+    const posArray = new Float32Array(starCount * 3);
+    for (let i = 0; i < starCount * 3; i++) {
+        posArray[i] = (Math.random() - 0.5) * 1100;
+    }
+    starGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+    const starMaterial = new THREE.PointsMaterial({ size: 0.8, color: 0xffffff, transparent: true, opacity: 0.8 });
+    const starField = new THREE.Points(starGeometry, starMaterial);
+    scene.add(starField);
+
+    camera.position.z = 5;
+    function animate() {
+        requestAnimationFrame(animate);
+        starField.rotation.y += 0.0005; 
+        renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+</script>
+
+</body>
+</html>
